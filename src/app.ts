@@ -1,6 +1,8 @@
 import express, { Request, Response } from 'express';
 import authorsRouter from './routes/authors';
 import { logger } from './middleware/logger';
+import booksRouter from './routes/books';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,6 +18,13 @@ app.get('/', (req: Request, res: Response) => {
 
 // Routes
 app.use('/authors', authorsRouter);
+app.use('/books', booksRouter);
+
+// 404 fallback for unknown routes
+app.use(notFoundHandler);
+
+// Centralized error handler
+app.use(errorHandler);
 
 // Start server
 app.listen(PORT, () => {
