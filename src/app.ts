@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(logger);
 
-// Health/root
+//root
 app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'Welcome to the Library API' });
 });
